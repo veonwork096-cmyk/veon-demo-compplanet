@@ -8,12 +8,13 @@ const nav = [
   { href: "#delivery", label: "Доставка й оплата" },
   { href: "#contacts", label: "Контакти" },
 ];
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 ---
 <header class="site-header" data-header>
   <div class="site-header__bg" aria-hidden="true"></div>
   <div class="site-header__inner container">
     <a class="logo" href="#top" aria-label="CompPlanet — на початок сторінки">
-      <img src="/img/compplanet-logo.png" width="420" height="90" alt="CompPlanet" />
+      <img src={`${B}img/compplanet-logo.png`} width="420" height="90" alt="CompPlanet" />
     </a>
 
     <nav class="nav" aria-label="Розділи головної" data-rec="U-R007">
@@ -41,7 +42,7 @@ const nav = [
 <div id="menu" class="menu" popover aria-label="Меню">
   <div class="menu__top container">
     <a class="logo" href="#top" data-close aria-label="CompPlanet — на початок сторінки">
-      <img src="/img/compplanet-logo.png" width="420" height="90" alt="CompPlanet" />
+      <img src={`${B}img/compplanet-logo.png`} width="420" height="90" alt="CompPlanet" />
     </a>
     <button class="burger burger--close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Закрити меню">
       <Icon name="close" size={24} />

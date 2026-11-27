@@ -6,7 +6,8 @@ import Icon from "./Icon.astro";
 import { contacts, FUTURE, formatPrice, type Product } from "../data/site";
 interface Props { p: Product; eager?: boolean; }
 const { p, eager = false } = Astro.props;
-const base = `/img/products/${p.img}`;
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+const base = `${B}img/products/${p.img}`;
 ---
 <article class="card">
   <div class="card__media">
