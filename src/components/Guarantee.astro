@@ -1,0 +1,59 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { FUTURE } from "../data/site";
+const items = [
+  {
+    num: "6", unit: "місяців", title: "Гарантія",
+    facts: ["На всі внутрішні комплектуючі, від дня отримання.", "Без пломб на корпусах.", "Пересилку на діагностику й назад компенсуємо.", "Якщо ремонт неможливий — безкоштовна заміна."],
+    note: "Подовження до 12 або 18 місяців — платно. Програмне забезпечення гарантія не покриває.",
+    link: "Гарантія",
+  },
+  {
+    num: "14", unit: "днів", title: "Повернення та обмін",
+    facts: ["Без пояснення причин, від дня фактичного отримання.", "Пересилку при поверненні оплачуємо ми.", "Кошти повертаємо протягом 3 робочих днів після перевірки — на картку або на рахунок компанії."],
+    note: "",
+    link: "Повернення та обмін",
+  },
+];
+---
+<section id="guarantee" class="section guarantee on-dark" aria-labelledby="guarantee-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="guarantee-title">Гарантія і повернення</h2>
+    </div>
+    <div class="pledges">
+      {items.map((it) => (
+        <article class="pledge">
+          <p class="pledge__num" aria-hidden="true"><span class="num">{it.num}</span> <span class="pledge__unit">{it.unit}</span></p>
+          <h3 class="pledge__title"><span class="visually-hidden">{it.num} {it.unit}: </span>{it.title}</h3>
+          <ul class="pledge__facts" role="list">
+            {it.facts.map((f) => <li>{f}</li>)}
+          </ul>
+          {it.note && <p class="pledge__note">{it.note}</p>}
+          <p class="pledge__more"><FutureLink note={FUTURE}>{it.link}: умови повністю</FutureLink></p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .guarantee { background: var(--color-dark); color: var(--color-on-dark); }
+  .pledges { display: grid; gap: var(--sp-16); }
+  .pledge { display: grid; gap: var(--sp-4); align-content: start; min-width: 0; }
+  .pledge__num {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--sp-3);
+    font-family: var(--font-display); font-weight: 800; color: var(--color-accent);
+    font-size: var(--fs-number); line-height: 0.9; letter-spacing: var(--track-giant);
+  }
+  .pledge__unit { font-size: 0.42em; letter-spacing: var(--track-display); }
+  .pledge__title { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-25); letter-spacing: var(--track-display); }
+  .pledge__facts { display: grid; gap: var(--sp-2); max-width: 46ch; }
+  .pledge__facts li { padding-left: var(--sp-4); border-left: 2px solid var(--color-accent); }
+  .pledge__note { color: var(--color-on-dark-muted); font-size: var(--fs-16); max-width: 46ch; }
+  .pledge__more { font-size: var(--fs-16); }
+  @media (min-width: 768px) {
+    .pledges { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); }
+    .pledge + .pledge { padding-left: clamp(1.5rem, 4vw, 4rem); border-left: 1px solid var(--color-text-muted); }
+  }
+</style>

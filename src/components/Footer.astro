@@ -1,0 +1,66 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { contacts, FUTURE } from "../data/site";
+const catalog = ["Ноутбуки", "Системні блоки", "Бренди", "Нові надходження"];
+const buyers = ["Класи стану", "Гарантія", "Повернення та обмін", "Як замовити", "Доставка", "Оплата", "Питання та відповіді", "Чому ми"];
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="footer__logo" href="#top" aria-label="CompPlanet — на початок сторінки">
+        <img src="/img/compplanet-logo.png" width="420" height="90" alt="CompPlanet" />
+      </a>
+      <p>Вживана (клас А і Б) та нова комп’ютерна техніка з власною гарантією. Львів, доставка по всій Україні.</p>
+    </div>
+    <nav class="footer__col" aria-label="Каталог">
+      <h2>Каталог</h2>
+      <ul role="list">{catalog.map((c) => <li><FutureLink note={FUTURE}>{c}</FutureLink></li>)}</ul>
+    </nav>
+    <nav class="footer__col" aria-label="Покупцям">
+      <h2>Покупцям</h2>
+      <ul role="list">{buyers.map((c) => <li><FutureLink note={FUTURE}>{c}</FutureLink></li>)}</ul>
+    </nav>
+    <div class="footer__col footer__col--wide">
+      <h2>Контакти</h2>
+      <ul role="list">
+        <li><a class="num" href={contacts.phoneHref}>{contacts.phoneText}</a></li>
+        <li>{contacts.hours}</li>
+        <li>{contacts.address}</li>
+        <li><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
+      </ul>
+    </div>
+    <div class="footer__col" data-rec="U-R006">
+      <h2>Оплата</h2>
+      <ul role="list">
+        <li>Накладений платіж</li>
+        <li>Рахунок ФОП</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>© CompPlanet</p>
+    <FutureLink note={FUTURE}>Політика конфіденційності</FutureLink>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--color-surface-2); padding-block: var(--sp-16) var(--sp-6); font-size: var(--fs-16); }
+  .footer__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-10) var(--sp-6); }
+  .footer__brand { grid-column: 1 / -1; display: grid; gap: var(--sp-4); max-width: 34ch; }
+  .footer__logo { justify-self: start; border-radius: var(--radius); }
+  .footer__logo img { width: 160px; }
+  .footer__brand p { color: var(--color-text-muted); }
+  .footer__col { min-width: 0; }
+  .footer__col--wide { grid-column: 1 / -1; }
+  @media (min-width: 1024px) { .footer__col--wide { grid-column: auto; } }
+  .footer__col h2 { font-family: var(--font-body); font-weight: 600; font-size: var(--fs-16); letter-spacing: 0; margin-bottom: var(--sp-3); }
+  .footer__col ul { display: grid; gap: var(--sp-2); padding: 0; }
+  .footer__col a { overflow-wrap: anywhere; }
+  @media (min-width: 1024px) { .footer__col a { overflow-wrap: normal; white-space: nowrap; } }
+  .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3) var(--sp-6); margin-top: var(--sp-16); padding-top: var(--sp-6); border-top: 1px solid var(--color-rule); color: var(--color-text-muted); }
+  @media (max-width: 1023px) { .footer { padding-bottom: calc(var(--callbar-h) + var(--sp-10)); } }
+  @media (min-width: 1024px) {
+    .footer__grid { grid-template-columns: minmax(0, 3.4fr) minmax(0, 2fr) minmax(0, 2.4fr) minmax(0, 3fr) minmax(0, 1.6fr); }
+    .footer__brand { grid-column: auto; }
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<section id="contacts" class="section contacts" aria-labelledby="contacts-title" data-rec="S-R206">
+  <div class="container contacts__grid">
+    <h2 id="contacts-title" class="contacts__title">Контакти</h2>
+    <div class="contacts__main">
+      <p class="contacts__lead">Подзвоніть — допоможемо обрати модель і підготуємо її до відправки чи самовивозу.</p>
+      <a class="contacts__phone num" href={contacts.phoneHref}>{contacts.phoneText}</a>
+      <p class="contacts__hours">{contacts.hours}, щодня</p>
+      <a class="btn btn--call contacts__btn" href={contacts.phoneHref}><Icon name="phone" size={20} /><span>Подзвонити</span></a>
+    </div>
+    <dl class="contacts__list">
+      <div>
+        <dt>Адреса</dt>
+        <dd>{contacts.address}</dd>
+        <dd><a class="map" href={contacts.mapHref} target="_blank" rel="noopener noreferrer"><Icon name="pin" size={18} /><span>Відкрити на карті</span></a></dd>
+      </div>
+      <div>
+        <dt>Самовивіз</dt>
+        <dd>За попереднім узгодженням із менеджером.</dd>
+      </div>
+      <div>
+        <dt>E-mail</dt>
+        <dd><a href={`mailto:${contacts.email}`}>{contacts.email}</a></dd>
+        <dd class="muted">Для рахунків ФОП і компаній та поза графіком.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .contacts__grid { display: grid; gap: var(--sp-10); padding-top: var(--section-y); border-top: var(--rule-strong); }
+  .contacts { padding-top: 0; }
+  .contacts__title { font-size: var(--fs-h2); }
+  .contacts__main { display: grid; gap: var(--sp-3); justify-items: start; align-content: start; min-width: 0; }
+  .contacts__lead { max-width: 40ch; color: var(--color-text-muted); }
+  .contacts__phone {
+    font-family: var(--font-display); font-weight: 800; letter-spacing: var(--track-display);
+    font-size: clamp(2rem, 1rem + 4.6vw, 4.5rem); line-height: 1; text-decoration: none; white-space: nowrap;
+  }
+  .contacts__phone:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+  .contacts__hours { font-weight: 600; font-size: var(--fs-20); }
+  .contacts__btn { margin-top: var(--sp-2); }
+  .contacts__list { display: grid; gap: var(--sp-6); margin: 0; }
+  .contacts__list > div { display: grid; gap: var(--sp-1); padding-top: var(--sp-4); border-top: var(--rule); }
+  dt { font-size: var(--fs-14); color: var(--color-text-muted); }
+  dd { margin: 0; }
+  dd a { overflow-wrap: anywhere; }
+  .map { display: inline-flex; align-items: center; gap: var(--sp-1); min-height: var(--tap); font-weight: 600; }
+  .muted { color: var(--color-text-muted); font-size: var(--fs-16); }
+  @media (max-width: 359px) { .contacts__phone { font-size: 1.75rem; } }
+  @media (min-width: 1024px) {
+    .contacts__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: var(--sp-10); }
+    .contacts__title { grid-column: 1 / -1; }
+    .contacts__main { grid-column: 1 / span 7; }
+    .contacts__list { grid-column: 9 / span 4; }
+  }
+</style>

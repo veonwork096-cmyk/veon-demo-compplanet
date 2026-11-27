@@ -1,0 +1,26 @@
+---
+// Phones only: a fixed call bar that slides in once the hero has left the screen.
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<div class="callbar" data-callbar>
+  <a class="callbar__link" href={contacts.phoneHref} data-rec="U-R009">
+    <Icon name="phone" size={20} />
+    <span class="callbar__label">Подзвонити</span>
+    <span class="callbar__hours">{contacts.hoursShort}</span>
+  </a>
+</div>
+
+<style>
+  .callbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: var(--sp-2) var(--space) calc(var(--sp-2) + env(safe-area-inset-bottom)); background: var(--color-bg); border-top: var(--rule); }
+  .callbar__link {
+    display: flex; align-items: center; justify-content: center; gap: var(--sp-2);
+    min-height: var(--callbar-h); border-radius: var(--radius);
+    background: var(--color-accent); color: var(--color-text); text-decoration: none; font-weight: 600; font-size: var(--fs-17);
+    transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .callbar__link:active { transform: scale(.98); background: var(--color-accent-hover); }
+  .callbar__hours { font-weight: 400; padding-left: var(--sp-2); border-left: 1px solid var(--color-text); }
+  /* Motion 4 (slide-in after the hero) lives in global.css under .js. */
+  @media (min-width: 1024px) { .callbar { display: none; } }
+</style>

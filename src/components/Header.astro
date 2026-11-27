@@ -1,0 +1,143 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+const nav = [
+  { href: "#catalog", label: "Каталог" },
+  { href: "#condition", label: "Стан і перевірка" },
+  { href: "#guarantee", label: "Гарантія" },
+  { href: "#delivery", label: "Доставка й оплата" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="site-header" data-header>
+  <div class="site-header__bg" aria-hidden="true"></div>
+  <div class="site-header__inner container">
+    <a class="logo" href="#top" aria-label="CompPlanet — на початок сторінки">
+      <img src="/img/compplanet-logo.png" width="420" height="90" alt="CompPlanet" />
+    </a>
+
+    <nav class="nav" aria-label="Розділи головної" data-rec="U-R007">
+      <ul role="list">
+        {nav.map((n) => <li><a href={n.href} data-nav>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="header-call">
+      <a class="header-phone num" href={contacts.phoneHref}>
+        <span class="header-phone__num">{contacts.phoneText}</span>
+        <span class="header-phone__hours">{contacts.hours}</span>
+      </a>
+      <a class="btn btn--call header-btn" href={contacts.phoneHref} data-rec="U-R009">
+        <Icon name="phone" size={18} />
+        <span>Подзвонити</span>
+      </a>
+      <button class="burger" type="button" popovertarget="menu" aria-controls="menu" aria-label="Меню">
+        <Icon name="menu" size={24} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="menu" class="menu" popover aria-label="Меню">
+  <div class="menu__top container">
+    <a class="logo" href="#top" data-close aria-label="CompPlanet — на початок сторінки">
+      <img src="/img/compplanet-logo.png" width="420" height="90" alt="CompPlanet" />
+    </a>
+    <button class="burger burger--close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Закрити меню">
+      <Icon name="close" size={24} />
+    </button>
+  </div>
+  <nav class="menu__nav container" aria-label="Розділи головної (меню)">
+    <ul role="list">
+      {nav.map((n) => <li><a href={n.href} data-close>{n.label}</a></li>)}
+      <li><a href="#faq" data-close>Короткі відповіді</a></li>
+    </ul>
+  </nav>
+  <div class="menu__contacts container">
+    <a class="btn btn--call" href={contacts.phoneHref}><Icon name="phone" size={18} /><span class="nowrap">Подзвонити {contacts.phoneText}</span></a>
+    <p>{contacts.hours}</p>
+    <p>{contacts.address}</p>
+    <p><a href={`mailto:${contacts.email}`}>{contacts.email}</a></p>
+  </div>
+</div>
+
+<style>
+  .site-header { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--header-h); pointer-events: none; }
+  .site-header > * { pointer-events: auto; }
+  .site-header__bg {
+    position: absolute; inset: 0; background: var(--color-bg); border-bottom: var(--rule);
+    transform-origin: top; pointer-events: none;
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .site-header__inner {
+    position: relative; height: var(--header-h); display: flex; align-items: center; gap: var(--sp-4);
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .logo { display: block; flex: none; border-radius: var(--radius); }
+  .logo img { width: 116px; height: auto; }
+  .nav { display: none; }
+  .header-call { margin-left: auto; display: flex; align-items: center; gap: var(--sp-2); }
+  .header-phone { display: none; }
+  .header-btn { min-height: var(--tap); padding: 0 var(--sp-3); font-size: var(--fs-16); }
+  .burger {
+    display: inline-grid; place-items: center; width: var(--tap); height: var(--tap);
+    border: 0; border-radius: var(--radius); background: transparent; cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  @media (hover: hover) { .burger:hover { background: var(--color-surface-2); } }
+
+  @media (max-width: 359px) {
+    .site-header__inner { gap: var(--sp-2); }
+    .logo img { width: 100px; }
+    .header-btn { padding: 0 var(--sp-2); gap: var(--sp-1); }
+  }
+
+  @media (min-width: 1024px) {
+    .site-header { height: var(--header-full); }
+    :global(.is-scrolled) .site-header__bg { transform: scaleY(calc(64 / 80)); }
+    .site-header__inner { height: var(--header-full); gap: var(--sp-6); }
+    :global(.is-scrolled) .site-header__inner { transform: translateY(-8px); }
+    .logo img { width: 160px; }
+    .nav { display: block; }
+    .nav ul { display: flex; gap: clamp(1rem, 0.2rem + 1.2vw, 1.75rem); }
+    .nav a {
+      position: relative; display: inline-flex; align-items: center; min-height: var(--tap);
+      font-weight: 600; font-size: var(--fs-16); text-decoration: none;
+    }
+    .nav a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--color-text);
+      transform: scaleX(0); transform-origin: left; transition: transform var(--dur) var(--ease-out);
+    }
+    .nav a:hover::after, .nav a[aria-current="true"]::after { transform: scaleX(1); }
+    .burger { display: none; }
+    .header-btn { min-height: var(--tap); padding: 0 var(--sp-4); }
+  }
+  @media (min-width: 1240px) {
+    .header-phone {
+      display: grid; text-align: right; text-decoration: none; line-height: 1.2; padding: var(--sp-1) var(--sp-2);
+    }
+    .header-phone__num { font-weight: 600; font-size: var(--fs-17); }
+    .header-phone__hours { font-size: var(--fs-14); color: var(--color-text-muted); }
+    .header-phone:hover .header-phone__num { text-decoration: underline; }
+  }
+
+  /* Mobile menu (popover): full-screen panel on paper. */
+  .menu {
+    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+    margin: 0; padding: 0 0 var(--sp-10); border: 0; overflow-y: auto;
+    background: var(--color-bg); color: var(--color-text);
+  }
+  .menu:popover-open { display: flex; flex-direction: column; }
+  .menu__top { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
+  .menu__nav { margin-top: var(--sp-6); }
+  .menu__nav ul { display: grid; }
+  .menu__nav a {
+    display: flex; align-items: center; min-height: 56px; border-bottom: var(--rule);
+    font-family: var(--font-display); font-weight: 800; font-size: 1.75rem; letter-spacing: var(--track-display);
+    text-decoration: none;
+  }
+  .menu__contacts { display: grid; gap: var(--sp-2); margin-top: var(--sp-10); color: var(--color-text-muted); }
+  .menu__contacts .btn { justify-self: start; margin-bottom: var(--sp-2); }
+  .menu__contacts a:not(.btn) { color: var(--color-text); }
+  @media (min-width: 1024px) { .menu { display: none !important; } }
+</style>

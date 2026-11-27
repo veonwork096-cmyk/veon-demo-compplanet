@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Catalog from "../components/Catalog.astro";
+import Condition from "../components/Condition.astro";
+import Guarantee from "../components/Guarantee.astro";
+import Delivery from "../components/Delivery.astro";
+import Faq from "../components/Faq.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { contacts, faq } from "../data/site";
+
+const title = "Вживані ноутбуки й комп’ютери класу А і Б з гарантією — CompPlanet, Львів";
+const description = "Перевірені вживані та нові ноутбуки й системні блоки. Гарантія 6 місяців, повернення 14 днів, безкоштовна «Нова пошта» з оглядом до оплати. Львів, +38 077 103 13 87.";
+
+const ld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ComputerStore",
+    name: "CompPlanet",
+    telephone: "+380771031387",
+    email: contacts.email,
+    address: { "@type": "PostalAddress", streetAddress: "вул. Генерала Чупринки, 56а", addressLocality: "Львів", addressCountry: "UA" },
+    openingHours: "Mo-Su 10:00-18:00",
+    paymentAccepted: "Накладений платіж, рахунок ФОП",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Catalog />
+  <Condition />
+  <Guarantee />
+  <Delivery />
+  <Faq />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>
+

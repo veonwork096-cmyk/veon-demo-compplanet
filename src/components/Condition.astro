@@ -1,0 +1,78 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { FUTURE } from "../data/site";
+const classes = [
+  { mark: "Новий", mod: "new", name: "Нова техніка", lines: ["Техніка не використовувалась.", "У назві товару — позначка «Новий»."] },
+  { mark: "А", mod: "a", name: "Клас А", lines: ["Дуже гарний косметичний стан, без технічних дефектів.", "У назві без позначки — це клас А."] },
+  { mark: "Б", mod: "b", name: "Клас Б", lines: ["Помітні сліди використання.", "Кожен суттєвий недолік описано й показано на фото. У назві — «Клас Б»."] },
+];
+const checks = ["Процесор", "Пам’ять", "Накопичувач", "Відеокарта"];
+---
+<section id="condition" class="section condition" aria-labelledby="condition-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="condition-title">Стан і перевірка</h2>
+      <p data-rec="U-R005">Перевіряємо техніку самі й даємо на неї власну гарантію. Клас стану описує лише зовнішній вигляд, класу C у нас немає.</p>
+    </div>
+
+    <ol class="classes" role="list" data-rec="U-R012,U-R003">
+      {classes.map((c) => (
+        <li class:list={["class", `class--${c.mod}`]}>
+          <p class="class__mark" aria-hidden="true">{c.mark}</p>
+          <h3 class="class__name">{c.name}</h3>
+          {c.lines.map((l) => <p class="class__line">{l}</p>)}
+        </li>
+      ))}
+    </ol>
+
+    <div class="checks">
+      <p class="checks__claim">Клас — це вигляд, а не продуктивність.</p>
+      <div class="checks__body">
+        <h3 class="checks__title">Що перевіряємо в кожному пристрої до відправлення</h3>
+        <ul class="checks__list" role="list">
+          {checks.map((c) => <li><Icon name="check" size={24} /><span>{c}</span></li>)}
+          <li class="checks__wide"><Icon name="check" size={24} /><span>Акумулятор ноутбука — орієнтовний знос і час роботи вказуємо в картці товару</span></li>
+        </ul>
+        <p class="checks__more"><FutureLink note={FUTURE}>Класи стану докладно</FutureLink></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .condition { background: var(--color-surface-2); }
+  .section-head p { color: var(--color-text-muted); }
+
+  .classes { display: grid; gap: var(--sp-10); }
+  .class { display: grid; gap: var(--sp-2); align-content: start; padding-top: var(--sp-4); border-top: var(--rule-strong); min-width: 0; }
+  .class__mark {
+    font-family: var(--font-display); font-weight: 800; font-size: var(--fs-giant); line-height: 0.82;
+    letter-spacing: var(--track-giant); margin-bottom: var(--sp-4);
+    overflow-wrap: break-word; min-width: 0;
+  }
+  .class--new .class__mark { font-size: calc(var(--fs-giant) * 0.53); line-height: 1.55; }
+  .class__name { font-size: var(--fs-25); font-family: var(--font-display); font-weight: 800; letter-spacing: var(--track-display); }
+  .class__line { max-width: 36ch; }
+  .class__line + .class__line { color: var(--color-text-muted); }
+
+  .checks { display: grid; gap: var(--sp-6); margin-top: var(--sp-16); padding-top: var(--sp-10); border-top: var(--rule); }
+  .checks__claim { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-31); letter-spacing: var(--track-display); line-height: var(--lh-head); max-width: 16ch; text-wrap: balance; }
+  .checks__title { font-size: var(--fs-20); margin-bottom: var(--sp-4); }
+  .checks__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-6); }
+  .checks__list li { display: flex; align-items: flex-start; gap: var(--sp-2); font-weight: 600; min-width: 0; }
+  .checks__list :global(svg) { flex: none; color: var(--color-ok-mark); }
+  .checks__list .checks__wide { grid-column: 1 / -1; font-weight: 400; }
+  .checks__more { margin-top: var(--sp-6); }
+
+  @media (min-width: 768px) {
+    .classes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
+    .class--new .class__mark { font-size: calc(var(--fs-giant) * 0.42); line-height: 1.95; }
+  }
+  @media (min-width: 1024px) {
+    .checks { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); }
+    .checks__claim { grid-column: 1 / span 5; font-size: var(--fs-49); }
+    .checks__body { grid-column: 7 / span 6; }
+    .checks__list { grid-template-columns: repeat(4, auto); justify-content: start; }
+  }
+</style>

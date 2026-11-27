@@ -1,0 +1,102 @@
+---
+import ProductCard from "./ProductCard.astro";
+import FutureLink from "./FutureLink.astro";
+import { products, categories, contacts, FUTURE } from "../data/site";
+---
+<section id="catalog" class="section catalog" aria-labelledby="catalog-title">
+  <div class="container">
+    <div class="catalog__head">
+      <h2 id="catalog-title" data-rec="U-R004">Нові надходження</h2>
+      <div class="tabs" role="tablist" aria-label="Категорія" data-tabs hidden>
+        {categories.map((c, i) => (
+          <button class="tab" type="button" role="tab" id={`tab-${c.id}`} aria-controls={`panel-${c.id}`}
+            aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-tab={c.id}>{c.tab}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="panels" data-panels>
+      {categories.map((c, i) => (
+        <div class="panel" id={`panel-${c.id}`} role="tabpanel" aria-labelledby={`tab-${c.id}`} data-panel={c.id} data-active={i === 0 ? "true" : "false"}>
+          <h3 class="panel__nojs-title">{c.tab}</h3>
+          <ul class="grid" role="list">
+            {products.filter((p) => p.category === c.id).map((p, j) => <li><ProductCard p={p} eager={i === 0 && j === 0} /></li>)}
+            <li class="more">
+              <p class="more__title"><FutureLink note={FUTURE}>{c.all}</FutureLink></p>
+              <ul class="more__list" role="list">
+                {c.groups.map((g) => <li><FutureLink note={FUTURE}>{g}</FutureLink></li>)}
+              </ul>
+              <p class="more__ask">Не знайшли потрібну модель? Подзвоніть — підкажемо, що є в наявності.</p>
+              <a class="more__phone num" href={contacts.phoneHref}>{contacts.phoneText}</a>
+            </li>
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .catalog__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4) var(--sp-10); margin-bottom: var(--sp-10); }
+  .catalog__head h2 { font-size: var(--fs-h2); text-wrap: balance; }
+
+  .tabs { display: flex; gap: var(--sp-6); border-bottom: var(--rule); width: 100%; }
+  :global(.js) .tabs[hidden] { display: flex; }
+  .tab {
+    position: relative; min-height: var(--tap); padding: 0 0 var(--sp-2); border: 0; background: none; cursor: pointer;
+    font-weight: 400; font-size: var(--fs-17); color: var(--color-text-muted);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur) var(--ease-out); }
+  .tab:hover { color: var(--color-text); }
+  .tab[aria-selected="true"] { color: var(--color-text); font-weight: 600; }
+  .tab[aria-selected="true"]::after { transform: scaleX(1); }
+
+  .panel + .panel { margin-top: var(--sp-16); }
+  .panel__nojs-title { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-31); margin-bottom: var(--sp-6); letter-spacing: var(--track-display); }
+
+  /* With scripting: both panels share one grid cell, so the block keeps its height when tabs switch (no jump). */
+  :global(.js) .panels { display: grid; }
+  :global(.js) .panel { grid-area: 1 / 1; margin: 0; }
+  :global(.js) .panel__nojs-title { display: none; }
+  :global(.js) .panel[data-active="false"] {
+    visibility: hidden; opacity: 0;
+    transition: opacity 150ms var(--ease-out), visibility 0s linear 150ms;
+  }
+  :global(.js) .panel[data-active="true"] {
+    visibility: visible; opacity: 1; transform: none;
+    transition: opacity var(--dur) var(--ease-out) 150ms, transform var(--dur) var(--ease-out) 150ms, visibility 0s;
+  }
+  :global(.js) .panel[data-active="false"] { transform: translateY(6px); }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--grid-gap); }
+  .grid > li { display: grid; min-width: 0; }
+
+  .grid > li.more {
+    display: flex; flex-direction: column; gap: var(--sp-4); align-self: start;
+    padding: var(--sp-6); border-radius: var(--radius-card); border: var(--rule); background: var(--color-surface-2);
+  }
+  .more__title { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-25); letter-spacing: var(--track-display); line-height: 1.15; }
+  .more__list { display: grid; gap: var(--sp-2); }
+  .more__ask { padding-top: var(--sp-4); border-top: var(--rule); color: var(--color-text-muted); font-size: var(--fs-16); }
+  .more__phone { font-weight: 600; font-size: var(--fs-20); text-decoration: none; }
+  .more__phone:hover { text-decoration: underline; }
+  .more__list :global(.future-link) { min-height: 32px; }
+
+  @media (min-width: 768px) {
+    .tabs { width: auto; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .more__list { display: grid; gap: var(--sp-2); }
+  .more__ask { padding-top: var(--sp-4); border-top: var(--rule); color: var(--color-text-muted); font-size: var(--fs-16); }
+  .more__phone { font-weight: 600; font-size: var(--fs-20); text-decoration: none; }
+  .more__phone:hover { text-decoration: underline; }
+    .more__title { font-size: var(--fs-31); }
+  }
+  @media (min-width: 1024px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid > li.more { padding: var(--sp-6); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .panel[data-active="false"], :global(.js) .panel[data-active="true"] { transform: none; transition: none; }
+  }
+</style>

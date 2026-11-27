@@ -1,0 +1,80 @@
+---
+// Product "passport": photo → class plate → model → specs → price → stock → call.
+import ClassPlate from "./ClassPlate.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, FUTURE, formatPrice, type Product } from "../data/site";
+interface Props { p: Product; eager?: boolean; }
+const { p, eager = false } = Astro.props;
+const base = `/img/products/${p.img}`;
+---
+<article class="card">
+  <div class="card__media">
+    <picture>
+      <source type="image/avif" srcset={`${base}-480.avif 480w, ${base}-960.avif 960w`} sizes="(min-width: 1024px) 400px, (min-width: 768px) 45vw, 128px" />
+      <source type="image/webp" srcset={`${base}-480.webp 480w, ${base}-960.webp 960w`} sizes="(min-width: 1024px) 400px, (min-width: 768px) 45vw, 128px" />
+      <img src={`${base}-960.jpg`} width="960" height="720" alt={`${p.type} ${p.model} — фото пристрою`} loading={eager ? "eager" : "lazy"} decoding="async" />
+    </picture>
+  </div>
+  <div class="card__plate"><ClassPlate cls={p.cls} tip /></div>
+  <div class="card__body">
+    <p class="card__type">{p.type}</p>
+    <h3 class="card__title"><FutureLink note={FUTURE} class="card__model">{p.model}</FutureLink></h3>
+    <ul class="card__specs num" role="list" data-rec="U-R010">
+      {p.specs.map((s) => <li><span class="visually-hidden">{s.label}: </span>{s.value}</li>)}
+    </ul>
+    <p class="card__price num">{formatPrice(p.price)}</p>
+    <p class="card__stock"><Icon name="check" size={18} /><span>Є в наявності: <span class="num">{p.stock}&nbsp;шт.</span></span></p>
+  </div>
+  <a class="btn btn--outline card__call" href={contacts.phoneHref}>
+    <Icon name="phone" size={18} />
+    <span>Подзвонити й замовити</span>
+  </a>
+</article>
+
+<style>
+  .card {
+    position: relative; display: grid; min-width: 0;
+    grid-template-columns: 128px minmax(0, 1fr); grid-template-areas: "media body" "call call";
+    gap: var(--sp-3) var(--sp-4); padding: var(--sp-3);
+    background: var(--color-surface); border: var(--rule); border-radius: var(--radius-card);
+    transition: border-color var(--dur) var(--ease-out);
+  }
+  .card:hover, .card:focus-within { border-color: var(--color-text); }
+  .card__media { grid-area: media; align-self: start; overflow: hidden; border-radius: var(--radius); background: var(--color-surface-2); aspect-ratio: 4 / 3; }
+  .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur) var(--ease-out); }
+  .card:hover .card__media img, .card:focus-within .card__media img { transform: scale(1.02); }
+  .card__plate { position: absolute; left: calc(var(--sp-3) + 6px); top: calc(var(--sp-3) + 6px); z-index: 2; }
+  .card__plate { padding: var(--sp-1); background: var(--color-surface); border-radius: var(--radius-card); }
+  .card__plate :global(.plate) { display: grid; width: 48px; height: 48px; }
+  .card__plate :global(.plate__mark) { font-size: var(--fs-25); }
+  .card__plate :global(.plate__word) { font-size: 0.625rem; }
+  .card__body { grid-area: body; display: grid; gap: var(--sp-2); align-content: start; min-width: 0; }
+  .card__title { display: grid; gap: 2px; font-size: var(--fs-17); line-height: 1.3; }
+  .card__type { font-size: var(--fs-14); line-height: 1.3; color: var(--color-text-muted); margin-bottom: calc(-1 * var(--sp-2)); }
+  .card__title :global(.card__model) { text-decoration: none; }
+  .card__title :global(.card__model:hover), .card__title :global(.card__model:focus-visible) { text-decoration: underline dotted 1px; }
+  .card__specs { display: grid; gap: 0; font-size: var(--fs-14); line-height: 1.4; color: var(--color-text-muted); }
+  .card__specs li { min-width: 0; }
+  .card__price { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-25); letter-spacing: var(--track-display); line-height: 1.1; margin-top: var(--sp-1); }
+  .card__stock { display: flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-14); color: var(--color-ok); font-weight: 600; }
+  .card__stock :global(svg) { color: var(--color-ok-mark); }
+  .card__call { grid-area: call; width: 100%; min-height: 48px; }
+
+  @media (min-width: 768px) {
+    .card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "body" "call"; grid-template-rows: auto 1fr auto; padding: 0 0 var(--sp-4); gap: var(--sp-4); overflow: clip; }
+    .card__media { border-radius: 0; }
+    .card__plate { left: var(--sp-3); top: var(--sp-3); }
+    .card__plate :global(.plate) { width: 64px; height: 64px; }
+    .card__plate :global(.plate__mark) { font-size: var(--fs-31); }
+    .card__plate :global(.plate__word) { font-size: var(--fs-14); }
+    .card__body, .card__call { margin-inline: var(--sp-4); width: auto; }
+    .card__title { font-size: var(--fs-20); }
+    .card__specs { display: grid; gap: 0; font-size: var(--fs-16); }
+    .card__price { font-size: var(--fs-31); }
+    .card__body { align-content: start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover .card__media img, .card:focus-within .card__media img { transform: none; }
+  }
+</style>

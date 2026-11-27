@@ -1,0 +1,100 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { contacts, FUTURE } from "../data/site";
+const stops = [
+  { title: "Дзвінок", text: "Обираєте модель і замовляєте телефоном або e‑mail." },
+  { title: "Підготовка", text: "Ще раз перевіряємо пристрій перед відправкою." },
+  { title: "Відправка", text: "Замовлення до 12:00 зазвичай відправляємо того ж дня." },
+  { title: "«Нова пошта» безкоштовно", text: "Відділення, поштомат або кур’єр, зазвичай 1–3 робочі дні." },
+  { title: "Огляд 15 хвилин", text: "На відділенні оглядаєте, вмикаєте й можете відкрити корпус — до оплати.", key: true },
+  { title: "Оплата при отриманні", text: "Ви сплачуєте лише комісію перевізника за переказ. Передоплата не обов’язкова." },
+];
+---
+<section id="delivery" class="section delivery" aria-labelledby="delivery-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="delivery-title">Як отримати й оплатити</h2>
+      <p>Від дзвінка до оплати — шість кроків. Платите лише тоді, коли переконалися, що все гаразд.</p>
+    </div>
+
+    <div class="route" data-route data-reveal>
+      <div class="route__line" aria-hidden="true"></div>
+      <ol class="route__list" role="list">
+      {stops.map((s, i) => (
+        <li class:list={["stop", { "stop--key": s.key }]} style={`--i:${i}`}>
+          <span class="stop__dot" aria-hidden="true"></span>
+          <h3 class="stop__title">{s.title}</h3>
+          <p class="stop__text">{s.text}</p>
+        </li>
+      ))}
+      </ol>
+    </div>
+
+    <div class="extra">
+      <div class="extra__item" data-rec="U-R006">
+        <h3>Способи оплати</h3>
+        <ul role="list" class="pay">
+          <li>Накладений платіж при отриманні</li>
+          <li>Рахунок ФОП (ПриватБанк)</li>
+        </ul>
+        <p class="muted">Розстрочки й оплати частинами немає.</p>
+      </div>
+      <div class="extra__item">
+        <h3>Для ФОП і компаній</h3>
+        <p>Повідомте повну назву організації та <span class="nowrap">e-mail</span> — надішлемо скан рахунку-фактури. Оригінали рахунку й видаткової накладної передаємо під час отримання.</p>
+        <p><a href={`mailto:${contacts.email}`}>{contacts.email}</a></p>
+      </div>
+      <div class="extra__item">
+        <h3>Самовивіз у Львові</h3>
+        <p>{contacts.address} — за попереднім узгодженням із менеджером.</p>
+        <p class="muted">Замовили лише системний блок? Чи можна підключити свій монітор для перевірки, краще уточнити на відділенні заздалегідь.</p>
+      </div>
+    </div>
+    <p class="delivery__more"><FutureLink note={FUTURE}>Як замовити</FutureLink><FutureLink note={FUTURE}>Доставка</FutureLink><FutureLink note={FUTURE}>Оплата</FutureLink></p>
+  </div>
+</section>
+
+<style>
+  .route { position: relative; padding-left: var(--sp-10); }
+  .route__list { display: grid; gap: var(--sp-6); }
+  .route__line {
+    position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: var(--color-text);
+    transform-origin: top;
+  }
+  .stop { position: relative; display: grid; gap: var(--sp-1); min-width: 0; }
+  .stop__dot {
+    position: absolute; left: calc(-1 * var(--sp-10) + 4px); top: 4px; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--color-bg); box-shadow: inset 0 0 0 2px var(--color-text);
+  }
+  .stop__title { font-size: var(--fs-17); font-weight: 600; line-height: 1.3; }
+  .stop__text { font-size: var(--fs-16); color: var(--color-text-muted); max-width: 40ch; }
+  .stop--key { padding: var(--sp-4); margin-left: calc(-1 * var(--sp-4)); background: var(--color-surface); border: var(--rule-strong); border-radius: var(--radius-card); }
+  .stop--key .stop__dot { left: calc(-1 * var(--sp-10) + 4px + var(--sp-4) - 2px); top: calc(var(--sp-4) + 6px); background: var(--color-accent); box-shadow: inset 0 0 0 2px var(--color-text); width: 20px; height: 20px; margin-left: -2px; }
+  .stop--key .stop__title { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-31); letter-spacing: var(--track-display); line-height: 1.1; }
+  .stop--key .stop__text { color: var(--color-text); }
+
+  .extra { display: grid; gap: var(--sp-10); margin-top: var(--sp-16); padding-top: var(--sp-10); border-top: var(--rule-strong); }
+  .extra__item { display: grid; gap: var(--sp-2); align-content: start; min-width: 0; }
+  .extra__item h3 { font-size: var(--fs-20); }
+  .extra__item a { overflow-wrap: anywhere; }
+  .pay { display: grid; gap: var(--sp-1); font-weight: 600; }
+  .muted { color: var(--color-text-muted); font-size: var(--fs-16); }
+  .delivery__more :global(.future-link:last-child .future-link__note) { left: auto; right: 0; }
+  .delivery__more { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); margin-top: var(--sp-10); font-size: var(--fs-16); }
+
+  @media (min-width: 1024px) {
+    .route { padding-left: 0; padding-top: var(--sp-10); }
+    .route__list { grid-template-columns: 1fr 1fr 1fr 1.1fr 1.9fr 1.1fr; gap: var(--grid-gap); align-items: start; }
+    .route__line { left: 0; right: 0; top: 7px; bottom: auto; width: auto; height: 2px; transform-origin: left; }
+    .stop__dot { left: 0; top: calc(-1 * var(--sp-10)); }
+    .stop--key { margin: calc(-1 * var(--sp-4)) 0 0; }
+    .stop--key .stop__dot { left: var(--sp-4); top: calc(-1 * var(--sp-10) + var(--sp-4) - 2px); margin-left: 0; }
+    .stop--key .stop__title { font-size: var(--fs-39); }
+    .stop__text { font-size: var(--fs-16); }
+    .extra { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
+    .extra__item + .extra__item { padding-left: var(--sp-6); border-left: var(--rule); }
+  }
+
+  /* Motion 3: the route draws itself once, stops appear in order; «Огляд 15 хвилин» last. */
+  /* Motion 3 (route draws itself) lives in global.css under .js. */
+</style>
